@@ -120,13 +120,14 @@ class Handler(BaseHTTPRequestHandler):
                                     "languages": ["csharp", "gdscript"]})
         self._json(404, {"ok": False, "error": "not found"})
     def do_POST(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(n) if n > 0 else b""
         if self.path != "/run":
             return self._json(404, {"ok": False, "error": "not found"})
         if TOKEN and self.headers.get("X-Runner-Token") != TOKEN:
             return self._json(401, {"ok": False, "error": "unauthorized"})
         try:
-            n = int(self.headers.get("Content-Length") or 0)
-            body = json.loads(self.rfile.read(n) or b"{}")
+            body = json.loads(raw or b"{}")
         except Exception:
             return self._json(400, {"ok": False, "error": "bad json"})
         lang, code = str(body.get("language", "")).lower(), body.get("code", "")
@@ -143,9 +144,10 @@ class Handler(BaseHTTPRequestHandler):
 
 def _version(cmd):
     try:
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=20, env=ENV).stdout.strip()
-    except Exception:
-        return ""
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=20, env=ENV)
+        return p.stdout.strip() or ("ERR:" + (p.stderr or "").strip()[:300])
+    except Exception as e:
+        return "ERR:" + str(e)[:300]
 
 if __name__ == "__main__":
     os.makedirs("/tmp/runs", exist_ok=True)
