@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: motech-code-runner
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: RUNNER_TOKEN
+        generateValue: true
+      - key: RUN_TIMEOUT
+        value: "8"
