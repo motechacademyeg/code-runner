@@ -8,7 +8,7 @@ ENV PYTHONUNBUFFERED=1 \
 
 # Shared libs Godot links against even in --headless mode
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      curl ca-certificates unzip libfontconfig1 libfreetype6 libx11-6 libxcursor1 \
+      curl ca-certificates unzip libfontconfig1 libfreetype6 libx11-6 libxcursor1 libicu72 libssl3 \
       libxinerama1 libxrandr2 libxi6 libgl1 libglx-mesa0 libasound2 libpulse0 \
     && rm -rf /var/lib/apt/lists/*
 
