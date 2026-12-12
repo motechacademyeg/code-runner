@@ -3,7 +3,7 @@
 import glob, json, os, re, shutil, subprocess, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-TOKEN = os.environ.get("RUNNER_TOKEN", "")
+TOKEN = (os.environ.get("RUNNER_TOKEN", "") or "").strip()
 DOTNET = os.environ.get("DOTNET_BIN", "/usr/share/dotnet/dotnet")
 GODOT = os.environ.get("GODOT_BIN", "/opt/godot/godot")
 GD_TEMPLATE = os.environ.get("GD_TEMPLATE", "/opt/gd-template")
