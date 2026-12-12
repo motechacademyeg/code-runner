@@ -1,9 +1,0 @@
-config_version=5
-
-[application]
-config/name="gdrun"
-run/main_scene="res://runner.tscn"
-config/features=PackedStringArray("4.7")
-
-[rendering]
-renderer/rendering_method="gl_compatibility"
